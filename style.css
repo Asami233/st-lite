@@ -1,0 +1,67 @@
+/* 每个开关对应 <html> 上的一个类名，关掉开关即恢复原样 */
+
+/* 毛玻璃模糊：手机 GPU 最吃力的效果之一，主题和自定义 CSS 里常有 */
+html.lite-no-blur *,
+html.lite-no-blur *::before,
+html.lite-no-blur *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* 动画与过渡：保留加载/转圈类图标，避免看不出是否在生成 */
+/* 例外只用简单选择器：TT 的样式规范要求避开 :has() 和后代式的 :not()，大页面上匹配很慢 */
+html.lite-no-anim *:not(.fa-spin):not(.fa-spinner):not([class*="spinner"]):not([class*="loader"]):not(.typing_indicator):not(.typing_indicator > *),
+html.lite-no-anim *::before,
+html.lite-no-anim *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+html.lite-no-anim,
+html.lite-no-anim #chat {
+    scroll-behavior: auto !important;
+}
+
+/* 文字阴影和盒阴影：酒馆默认给聊天文字加了阴影，长消息重绘开销大 */
+html.lite-no-shadow *,
+html.lite-no-shadow *::before,
+html.lite-no-shadow *::after {
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+/* 背景图：大图或动图背景每次滚动都要合成 */
+html.lite-no-bg #bg1,
+html.lite-no-bg #bg_custom {
+    display: none !important;
+}
+
+html.lite-no-bg body {
+    background: #1c1c1e !important;
+}
+
+/* 屏幕外的楼层跳过渲染，回到屏幕内再画；auto 会记住画过的高度，减少滚动跳动 */
+html.lite-lazy-mes #chat > .mes:not(:nth-last-child(-n+3)) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px;
+}
+
+/* 聊天内头像 */
+html.lite-no-chat-avatar #chat .mes .avatar {
+    display: none !important;
+}
+
+.st-lite-settings .st-lite-tip {
+    font-size: 0.85em;
+    margin-top: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: rgba(127, 127, 127, 0.15);
+    line-height: 1.6;
+}
+
+.st-lite-settings .st-lite-hint {
+    font-size: 0.85em;
+    opacity: 0.7;
+    margin: 0 0 6px 24px;
+}

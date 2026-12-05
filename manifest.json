@@ -1,0 +1,11 @@
+{
+    "display_name": "手机减负",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "hanli",
+    "version": "1.1.0",
+    "homePage": ""
+}
