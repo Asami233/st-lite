@@ -30,6 +30,12 @@ html.lite-no-shadow *::after {
     box-shadow: none !important;
 }
 
+/* 酒馆复选框里的 ✔ 是用阴影填色再裁成勾的形状画出来的，上面去掉阴影会让勾消失。
+   这里改用背景色填同一个勾，效果一样，还更省 */
+html.lite-no-shadow input[type="checkbox"]::before {
+    background-color: var(--SmartThemeCheckboxTickColor, currentColor) !important;
+}
+
 /* 背景图：大图或动图背景每次滚动都要合成 */
 html.lite-no-bg #bg1,
 html.lite-no-bg #bg_custom {
